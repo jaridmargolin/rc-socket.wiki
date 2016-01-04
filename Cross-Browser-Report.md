@@ -62,3 +62,19 @@
 |                                                                                | [2015-12-18T17:43:56.281Z] RcSocket: onopen ws://localhost:9998/       | [2015-12-18T22:48:32.928Z] RcSocket: onopen ws://localhost:9998/       | [2015-12-18T22:57:04.410Z] RcSocket: onopen ws://localhost:9998/       |
 |                                                                                | [2015-12-18T17:43:58.614Z]   Runner: loadAndStart                      | [2015-12-18T22:48:34.498Z]   Runner: loadAndStart                      | [2015-12-18T22:57:04.970Z]   Runner: loadAndStart                      |
 |                                                                                | [2015-12-18T17:44:00.930Z]   Runner: lostLink                          | [2015-12-18T22:48:36.047Z]   Runner: lostLink                          | [2015-12-18T22:57:06.766Z]   Runner: lostLink                          |
+
+
+## How to generate this Report
+Due to time restraints, this process does require some manual steps to perform one Browser Run.
+
+1) Select which browser you want to run against
+ - Open *test/crossbrowser/report.js* 
+ - In the `buildDriver` function uncomment the browser, operating-system combination you wish to run against
+
+2) Run with the appropriate environment parameters 
+ - TRAVIS_JOB_NUMBER is used for Tunnel Name, SAUCE_USERNAME and SAUCE_ACCESS_KEY are credentials for SauceLabs
+ - Example command `TRAVIS_JOB_NUMBER=007 SAUCE_USERNAME=fo-rc-connect SAUCE_ACCESS_KEY=1234 grunt test:crossbrowser --verbose`
+
+
+### Troubleshooting
+If tests are flaky, try to run with using Wired ethernet and Wifi Disabled.  Confirm that there are no other `sc` or `node` processes running.  Sauce Connect logs are dumped into the tmp/ folder, combined with running grunt in verbose mode would help debug networking issues.
